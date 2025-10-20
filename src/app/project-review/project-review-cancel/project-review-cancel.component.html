@@ -1,0 +1,114 @@
+<app-header></app-header>
+<div class="container" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PJName }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary/project-review`]">Project Review</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    <a>Cancel Project Review</a>
+                </li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+        <div class="card-body" [style.marginTop.px]="15">
+            <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                    <div class="container">
+                        <h2 class="mb-4 text-center">ยกเลิกการประชุม Project Review</h2>
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row mb-3 ms-5 me-5 mt-2">
+                                <div class="col-md-6">
+                                    <label class="form-label"><b></b></label>
+                                    <div class="row justify-content-center align-items-center div-custom rounded mt-2" >
+                                        <p class="mb-1 mt-2"><b>{{Role}} :</b> {{PMName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label"><b>วันที่</b></label>
+                                    <input type="date" class="form-control custom-input" [value]="projectReview.meeting_date" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label"><b>เวลา</b></label>
+                                    <input type="time" id="meetingTime" class="form-control custom-input" step="60" [value]="projectReview.meeting_time" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row ms-5 me-5 mt-2">
+                                <label class="form-label"><b>รูปแบบการประชุม</b></label>
+                            </div>
+                            <div class="row ms-5 me-5">
+                                <div class="col-6 mb-3">
+                                    <div class="form-check">
+                                    <input class="form-check-input custom-checkbox" type="checkbox" id="onsite" [(ngModel)]="projectReview.is_onsite">
+                                    <label class="form-check-label">Onsite</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                    <input class="form-check-input custom-checkbox" type="checkbox" id="online" [(ngModel)]="projectReview.is_online">
+                                    <label class="form-check-label">Online - MS Team</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row ms-5 me-5 mb-3">
+                                <div class="mb-3 col-6">
+                                    <label class="form-label"><b>เลือกห้องประชุม</b></label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room1" [(ngModel)]="projectReview.is_room1">
+                                                <label class="form-check-label">ชั้น 21 ห้องใหญ่</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room2" [(ngModel)]="projectReview.is_room2">
+                                                <label class="form-check-label">ชั้น 21 ห้องประชุมเล็ก</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room3" [(ngModel)]="projectReview.is_room3">
+                                                <label class="form-check-label">ชั้น 23 Focus Group</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room4" [(ngModel)]="projectReview.is_room4">
+                                                <label class="form-check-label">ชั้น 23 ห้องทีม RD</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" [style.marginTop.px]="10" id="roomother" [(ngModel)]="projectReview.is_other">
+                                                <input type="text" class="form-control custom-input" placeholder="ระบุสถานที่อื่นๆ..." [value]="projectReview.other === undefined ? '' : projectReview.other" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3 col-6">
+                                    <label class="form-label"><b>ลิงก์ MS Teams</b></label>
+                                    <textarea class="form-control custom-input" rows="6" placeholder="https://teams.microsoft.com/..." [value]="projectReview.ms_link === undefined ? '' : projectReview.ms_link" readonly></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>หมายเหตุ</b></label>
+                                    <input type="text" class="form-control" placeholder="อื่นๆ..." [(ngModel)]="projectReview.note">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mb-1">
+                            <button class="btn btn-danger me-2" (click)="cancelProjectReview()">ยืนยันการยกเลิก Review</button>
+                            <button class="btn btn-light" [routerLink]="[`/dashboard/projects/${PjID}/summary/qaqc-training`]">ย้อนกลับ</button>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>

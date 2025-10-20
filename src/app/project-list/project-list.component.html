@@ -1,0 +1,116 @@
+<app-header></app-header>
+<div class="container" [style.marginTop.px]="15">
+    <div class="card">
+        <div class="card-header">
+            <span class="h4">Project</span>
+        </div>
+         <div class="card-body">
+            <div class="row" [style.marginTop.px]="15">
+                <div class="col">
+                    <div class="form-group">
+                        <input type="text" name="search" id="search" class="form-control"
+                            placeholder="Search project name" [(ngModel)]="pjName">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <ng-select [items]="directors" labelForId="pd" bindValue="value" [virtualScroll]="true"
+                            placeholder="Director" [(ngModel)]="pdUID">
+                        </ng-select>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center" [style.marginTop.px]="15">
+                <div class="col-auto">
+                    <button type="button" class="btn btn-primary" (click)="onSearch(pjName, pdUID)">Search</button>
+                    <button type="button" class="btn btn-warning ml-3 mx-2" (click)="clear()">Clear</button>
+                </div>
+            </div>
+            <hr />
+            <div class="row justify-content-center">
+                <div class="col text-center">
+                    <ul class="nav nav-pills">
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" routerLink="../active">Active</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" routerLink="../inactive">Inactive</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" routerLinkActive="active" routerLink="../archive">Archive</a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- <div class="col-auto align-self-end">
+                    <div class="col-auto" *ngIf="showCreateProject">
+                        <button type="button" class="btn btn-primary" [routerLink]="['/dashboard/projects/create']" >CreateProject</button>
+                    </div>
+                </div> -->
+            </div>
+            <hr />
+            <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div [style.text-align]="'right'">
+                    <b><p class="mb-2">จำนวน {{ data.length | number }} โครงการ</p></b>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="text-center text-nowrap">Name</th>
+                                <th scope="col" class="text-center text-nowrap">Director</th>
+                                <th scope="col" class="text-center text-nowrap" [style.width.%]="1">Year</th>
+                                <!-- <th scope="col" class="text-center text-nowrap" [style.width.%]="1">Action</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of items" [style.cursor]="item.status==='active' ? 'pointer':'default'"
+                                [title]="item.name" (click)="gotoProject(item)">
+                                <th class="text-nowrap" scope="row">{{ item.name }}</th>
+                                <td class="text-nowrap">
+                                    <ul>
+                                        <li *ngFor="let director of item.directors">{{ director.fullname }}</li>
+                                    </ul>
+                                </td>
+                                <td class="text-center text-nowrap">{{ item.year }}</td>
+                                <!-- <td class="text-nowrap d-flex justify-content-center align-items-center" *ngIf="item.status==='active'">
+                                    <button type="button" class="btn btn-warning" ngbTooltip="Inactive"
+                                        *ngIf="canChangeStatus(item)" (click)="changeProjectStatus(item.id, 'inactive')">
+                                        <fa-icon [icon]="faTimesCircle"></fa-icon>
+                                    </button>
+                                </td>
+                                <td class="text-nowrap" *ngIf="item.status==='inactive'">
+                                    <button type="button" class="btn btn-success" ngbTooltip="Active"
+                                        *ngIf="canChangeStatus(item)" (click)="changeProjectStatus(item.id, 'active')">
+                                        <fa-icon [icon]="faCheckCircle"></fa-icon>
+                                    </button>
+                                    <button type="button" class="btn btn-danger ml-3 mx-2" ngbTooltip="Archive"
+                                        *ngIf="canChangeStatus(item)" (click)="changeProjectStatus(item.id, 'archive')">
+                                        <fa-icon [icon]="faArchive"></fa-icon>
+                                    </button>
+                                </td>
+                                <td class="text-nowrap" *ngIf="item.status==='archive'">
+                                    <button type="button" class="btn btn-danger" ngbTooltip="Delete"
+                                        *ngIf="canChangeStatus(item)" (click)="changeProjectStatus(item.id, 'delete')">
+                                        <fa-icon [icon]="faTrash"></fa-icon>
+                                    </button>
+                                </td> -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-auto">
+                        <ngb-pagination [(page)]="page" [pageSize]="pageSize" [collectionSize]="data.length"
+                            [boundaryLinks]="true" [rotate]="true" [maxSize]="10"></ngb-pagination>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+</div>

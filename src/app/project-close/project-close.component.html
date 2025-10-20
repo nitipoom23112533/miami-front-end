@@ -1,0 +1,69 @@
+<app-header></app-header>
+<div class="container" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PJName }}</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    <a >Project Close</a>
+                </li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+         <div class="card-body" [style.marginTop.px]="15">
+             <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div>
+                    <div class="container">
+                        <h2 class="mb-4 text-center">Project Close</h2>
+                        @if (!isShow) {
+                            <div class="row mb-3 custom-width mx-auto justify-content-center">
+                                <div class="col-md-4">
+                                    <label class="form-label"><b></b></label>
+                                    <div class="row justify-content-center align-items-center div-custom rounded mt-2" >
+                                        <p class="mb-1 mt-2">
+                                            <b>{{Role}} :</b> {{PMName}}
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label"><b>วันที่ปิดโครงการ</b></label>
+                                    <input type="date" class="form-control" [(ngModel)]="rspc.close_date" name="start_date">
+                                </div>
+                            </div>
+                    }@else {
+                        <div class="row custom-width mx-auto">
+                            <div>
+                                <p class="text-center">
+                                    <b>{{Role}} :</b> {{PMName}}
+                               </p>
+                            </div>
+                            <div>
+                                <p class="text-center"><b>วันที่ปิดโครงการ : </b> {{rspc.close_date}}</p>
+                            </div>
+                        </div>
+                    }
+                        <div class="text-center mt-4 mb-3">
+                            @if(!isShow){
+                                <button class="btn btn-success me-2" (click)="projectClose()">Project Close</button>
+                            }
+                            <button class="btn btn-light" [routerLink]="[`/dashboard/projects/${PjID}/summary`]">ย้อนกลับ</button>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div> 
+    </div>
+</div>
+

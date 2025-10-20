@@ -1,0 +1,7 @@
+.custom-checkbox{
+ pointer-events: none;
+
+}
+.custom-input{
+    background-color: rgb(231, 230, 230);
+}

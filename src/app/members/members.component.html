@@ -1,0 +1,58 @@
+<app-header></app-header>
+<div class="container-fluid" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PJName }}</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    <a >Members</a>
+                </li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+        <div class="card-body" [style.marginTop.px]="15">
+            <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div class="table-responsive" >
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col" [attr.colspan]="numbers.length + 1" class="text-center text-nowrap">กำหนดทีมงานโครงการ {{PJName}} ดังต่อไปนี้</th>
+                            </tr>
+                            <tr>
+                                <th scope="col" class="text-center text-nowrap" style="width: 200px;">ตำแหน่ง</th>
+                                <th *ngFor="let i of numbers" scope="col" class="text-center text-nowrap">ชื่อทีมงาน</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let position of positionMap | keyvalue : compareFn">
+                                <td class="text-nowrap">{{ position.value }}</td>
+                                <td *ngFor="let i of numbers" class="text-nowrap" style="width: 200px;">
+                                    {{ groupedMembers[position.key] && groupedMembers[position.key][i] ? groupedMembers[position.key][i] : '' }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col text-center" [style.marginTop.px]="5" [style.marginBottom.px]="15">
+                    <button class="btn btn-success mx-2" (click)="ConfirmMember()">ยืนยันทีมงาน</button>
+                    <button class="btn btn-warning" (click)="ChangeMember()">เปลี่ยนแปลงทีมงาน</button>
+                    <button type="button" class="btn btn-light mx-2" [routerLink]="[`/dashboard/projects/${PjID}/summary`]">ย้อนกลับ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

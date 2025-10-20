@@ -1,0 +1,73 @@
+<app-header></app-header>
+<div class="container" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PJName }}</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    <a >Revised Questionnaire</a>
+                </li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+        <div class="card-body" [style.marginTop.px]="15">
+            <div class="container" >
+                <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div class="container">
+                    <h2 class="mb-4 text-center">Revised Questionnaire</h2>
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row mb-3 ms-5 me-5">
+                                <div class="col-md-6">
+                                    <label class="form-label"><b></b></label>
+                                    <div class="row justify-content-center align-items-center div-custom rounded">
+                                        <p class="mb-1 mt-2"><b>{{Role}} :</b> {{PMName}}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row ms-5 me-5 mb-3 mt-2">
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>แบบสอบถาม</b></label>
+                                    <div class="row mt-2 ms-1">
+                                        @for (file of pathShow; track file) {
+                                            <div class="col-md-12">
+                                                <a [href]="file.path" target="_blank" rel="noopener noreferrer">{{ file.file_name.replace('.pdf', '') }}</a>
+                                                @if (file.is_new === true) {
+                                                    <span  style="color: rgb(14, 99, 36);">&nbsp;&nbsp;new</span>
+                                                }
+                                            </div>
+                                        } 
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>รายละเอียดที่เปลี่ยนแปลง</b></label>
+                                    <input type="text" class="form-control custom-input" placeholder="รายละเอียด" [(ngModel)]="detailOnChange" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mb-1">
+                            <button class="btn btn-warning me-2"  [routerLink]="[`/dashboard/projects/${PjID}/summary/revised-questionnaire/create`]">เปลี่ยนแปลง Revised Questionnaire หลัง Training</button>
+                            <button class="btn btn-light"  [routerLink]="[`/dashboard/projects/${PjID}/summary`]">ย้อนกลับ</button>
+                        </div>
+                </div>
+            </div>
+         </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,21 @@
+.btn-yellow {
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .tab-active {
+    background-color: #2e7d32;
+    color: #fff;
+  }
+  .tab-inactive {
+    background-color: #fff;
+    color: #2e7d32;
+    border: 1px solid #2e7d32;
+  }
+  
+  /* .container {
+    width: 60%;
+    margin: 0 auto;
+  } */

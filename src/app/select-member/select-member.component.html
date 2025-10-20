@@ -1,0 +1,130 @@
+<app-header></app-header>
+<div class="container-fluid" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PjName }}</a>
+                </li>
+                <li class="breadcrumb-item" *ngIf="isShowNavBar">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary/members`]">Members</a>
+                </li>
+                <li class="breadcrumb-item active">Select Members</li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+        <div class="card-body" [style.marginTop.px]="15">
+            <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div class="text-center">
+                    <span class="h3 modern-title">กำหนดทีมงาน</span>
+                </div>
+                <div class="text-center" [style.marginBottom.px]="15">
+                    <span class="h4 modern-subtitle">
+                        {{Role}} : {{PMfName}} {{PMlName}}
+                    </span>
+                </div>
+                <div class="flow-container">
+                    <div class="flow-row">
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>Project Director</mat-label>
+                                <mat-select [formControl]="projectDirectorControlPD" multiple>
+                                    <mat-option *ngFor="let PDs of PD" [value]="PDs.uid">
+                                        {{ PDs.firstname }} {{ PDs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>SRE/RE</mat-label>
+                                <mat-select [formControl]="projectDirectorControlSRERE" multiple>
+                                    <mat-option *ngFor="let SREREs of SRERE" [value]="SREREs.uid">
+                                        {{ SREREs.firstname }} {{ SREREs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>FW Manager</mat-label>
+                                <mat-select [formControl]="projectDirectorControlFW" multiple>
+                                    <mat-option *ngFor="let FWs of FW" [value]="FWs.uid">
+                                        {{ FWs.firstname }} {{ FWs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>Recruiter</mat-label>
+                                <mat-select [formControl]="projectDirectorControlRecruiter" multiple>
+                                    <mat-option *ngFor="let Recruiters of Recruiter" [value]="Recruiters.uid">
+                                        {{ Recruiters.firstname }} {{ Recruiters.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div class="flow-row">
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>QA/QC Supervisor</mat-label>
+                                <mat-select [formControl]="projectDirectorControlQAQC" multiple>
+                                    <mat-option *ngFor="let QAQCs of QAQC" [value]="QAQCs.uid">
+                                        {{ QAQCs.firstname }} {{ QAQCs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <!-- <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>Quality Controll Manager</mat-label>
+                                <mat-select [formControl]="projectDirectorControlQC" multiple>
+                                    <mat-option *ngFor="let QCs of QC" [value]="QCs.uid">
+                                        {{ QCs.firstname }} {{ QCs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div> -->
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>Data Entry Supervisor</mat-label>
+                                <mat-select [formControl]="projectDirectorControlDE" multiple>
+                                    <mat-option *ngFor="let DEs of DE" [value]="DEs.uid">
+                                        {{ DEs.firstname }} {{ DEs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div>
+                            <mat-form-field appearance="fill" class="wide-dropdown">
+                                <mat-label>Data Analyst</mat-label>
+                                <mat-select [formControl]="projectDirectorControlDA" multiple>
+                                    <mat-option *ngFor="let DAs of DA" [value]="DAs.uid">
+                                        {{ DAs.firstname }} {{ DAs.lastname }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </div> 
+                <div class="col text-center" [style.marginTop.px]="15" [style.marginBottom.px]="15">
+                    <button type="submit" class="btn btn-success mx-2" (click)="submitSelected()">เสร็จสิ้น</button>
+                    <button type="button" class="btn btn-light" [routerLink]="isRoute">ย้อนกลับ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,152 @@
+<app-header></app-header>
+<div class="container" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PJName }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary/pilot-questionnaire`]">Pilot Questionnaire</a>
+                </li>
+                <li class="breadcrumb-item active">
+                    <a>Cancel Pilot Questionnaire</a>
+                </li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+        <div class="card-body" [style.marginTop.px]="15">
+            <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div *ngIf="isBypass">
+                    <div class="container">
+                        <h2 class="mb-4 mt-3 text-center" style="color: rgb(172, 171, 171);">ไม่มีการประชุมในขั้นตอนนี้</h2>
+                        <p class="mb-4 mt-3 text-center">หมายเหตุ: {{questionnaire.note}}</p>
+                        <div class="text-center mt-4 mb-3">
+                            <button class="btn btn-light" [routerLink]="[`/dashboard/projects/${PjID}/summary`]">ย้อนกลับ</button>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="isCancel">
+                    <div class="container">
+                        <h2 class="mt-3 text-center" style="color: rgb(239, 98, 98);">ยกเลิกการประชุม Pilot Questionnaire</h2>
+                        <p class="mb-4 mt-3 text-center">หมายเหตุ: {{questionnaire.note}}</p>
+                        <div class="text-center mt-4 mb-3">
+                            <button class="btn btn-warning me-2" [routerLink]="`/dashboard/projects/${PjID}/summary/meeting/edit`">เปลี่ยนวันประชุม</button>
+                            <button class="btn btn-light" [routerLink]="[`/dashboard/projects/${PjID}/summary`]">ย้อนกลับ</button>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="!isBypass && !isCancel">
+                    <div class="container">
+                        <h2 class="mb-4 text-center">ยกเลิกการประชุม Pilot Questionnaire</h2>
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row mb-3 ms-5 me-5 mt-2">
+                                <div class="col-md-6">
+                                    <label class="form-label"><b></b></label>
+                                    <div class="row justify-content-center align-items-center div-custom rounded mt-2" >
+                                        <p class="mb-1 mt-2"><b>{{Role}} :</b> {{PMName}}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label"><b>วันที่</b></label>
+                                    <input type="date" class="form-control custom-input" [value]="questionnaire.meeting_date" readonly>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label"><b>เวลา</b></label>
+                                    <input type="time" id="meetingTime" class="form-control custom-input" step="60" [value]="questionnaire.meeting_time" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row ms-5 me-5 mt-2">
+                                <label class="form-label"><b>รูปแบบการประชุม</b></label>
+                            </div>
+                            <div class="row ms-5 me-5">
+                                <div class="col-6 mb-3">
+                                    <div class="form-check">
+                                    <input class="form-check-input custom-checkbox" type="checkbox" id="onsite" [(ngModel)]="questionnaire.is_onsite">
+                                    <label class="form-check-label">Onsite</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                    <input class="form-check-input custom-checkbox" type="checkbox" id="online" [(ngModel)]="questionnaire.is_online">
+                                    <label class="form-check-label">Online - MS Team</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row ms-5 me-5 mb-3">
+                                <div class="mb-3 col-6">
+                                    <label class="form-label"><b>เลือกห้องประชุม</b></label>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room1" [(ngModel)]="questionnaire.is_room1">
+                                                <label class="form-check-label">ชั้น 21 ห้องใหญ่</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room2" [(ngModel)]="questionnaire.is_room2">
+                                                <label class="form-check-label">ชั้น 21 ห้องประชุมเล็ก</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room3" [(ngModel)]="questionnaire.is_room3">
+                                                <label class="form-check-label">ชั้น 23 Focus Group</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" id="room4" [(ngModel)]="questionnaire.is_room4">
+                                                <label class="form-check-label">ชั้น 23 ห้องทีม RD</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input custom-checkbox" [style.marginTop.px]="10" id="roomother" [(ngModel)]="questionnaire.is_other">
+                                                <input type="text" class="form-control custom-input" placeholder="ระบุสถานที่อื่นๆ..." [value]="questionnaire.other === undefined ? '' : questionnaire.other" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3 col-6">
+                                    <label class="form-label"><b>ลิงก์ MS Teams</b></label>
+                                    <textarea class="form-control custom-input" rows="6" placeholder="https://teams.microsoft.com/..." [value]="questionnaire.ms_link === undefined ? '' : questionnaire.ms_link" readonly></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>หมายเหตุ</b></label>
+                                    <input type="text" class="form-control" placeholder="อื่นๆ..." [(ngModel)]="questionnaire.note">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card mb-2 shadow-sm">
+                            <div class="row ms-5 me-5 mt-2 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>แบบสอบถาม</b></label>
+                                    <div class="row">
+                                        @for (file of pathShow; track file) {
+                                            <div class="col-md-12">
+                                                <a [href]="file.path" target="_blank" rel="noopener noreferrer">{{ file.file_name.replace('.pdf', '') }}</a>
+                                                @if (file.is_new === true) {
+                                                    <span  style="color: rgb(14, 99, 36);">&nbsp;&nbsp;new</span>
+                                                }
+                                            </div>
+                                        }      
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4 mb-3">
+                            <button class="btn btn-danger me-2" (click)="cancelPilotQuestionnaire()">ยืนยันการยกเลิก Pilot</button>
+                            <button class="btn btn-light" [routerLink]="[`/dashboard/projects/${PjID}/summary/pilot-questionnaire`]">ย้อนกลับ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

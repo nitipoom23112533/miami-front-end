@@ -1,0 +1,12 @@
+.div-custom{
+    background-color: rgb(201, 201, 201);
+    /* border-radius: 10px;  */
+}
+
+.custom-checkbox{
+ pointer-events: none;
+
+}
+.custom-input{
+    background-color: rgb(231, 230, 230);
+}

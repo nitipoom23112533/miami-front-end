@@ -1,0 +1,5 @@
+.nav-tabs .nav-link.active {
+    background-color: #438a5e;
+    border-color: #438a5e;
+    color: white;
+}

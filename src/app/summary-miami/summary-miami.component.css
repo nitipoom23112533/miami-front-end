@@ -1,0 +1,207 @@
+.card-body {
+      font-family: Arial, sans-serif;
+      /* background: #f9f9f9; */
+      padding: 20px;
+      text-align: center;
+    }
+    .flow-container {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      align-items: flex-start;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      
+    }
+    .node {
+        background: #e2e1e1;
+        border: 1px solid #c3c0c0;
+        border-radius: 10px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: relative;
+        white-space: nowrap;
+        margin-left: 5px;
+        transition: background 0.3s, box-shadow 0.3s; /* ให้เปลี่ยนอย่างนุ่มนวล */
+    }
+
+    .node:hover,.node-dashed:hover {
+        background: #d0cece; /* สีเข้มขึ้นเล็กน้อย */
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* เงาเข้มขึ้น */
+    }
+    .node a {
+        text-decoration: none;
+        color: black;
+        cursor: pointer;
+    }
+    .node-dashed {
+        background: #e2e1e1;
+        border: 1px dashed #929191; /* <== เปลี่ยนตรงนี้จาก solid เป็น dashed */
+        border-radius: 10px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: relative;
+        white-space: nowrap;
+        margin-left: 5px;
+    }
+    .node:last-child::after {
+      display: none;
+    }
+    .highlight {
+      background-color: #e0f7fa;
+    }
+    .lane-label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .swimlane {
+      margin-bottom: 20px;
+    }
+    .flow-container {
+        position: relative;
+    }
+
+    .v-arrow {
+        position: absolute;
+        width: 2px;
+        height: 32px;
+        background-color: #999;
+    }
+
+    .arrow-head-op-to-da {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 10px solid #999;
+        position: absolute;
+        top: 22px;
+        left: -4px;
+    }
+    .arrow-head-qa-to-de {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 10px solid #999;
+        position: absolute;
+        top: 22px;
+        left: -4px;
+    }
+    .arrow-head-da-to-re {
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 10px solid #999;
+        position: absolute;
+        top: 19px;
+        left: -4px;
+    }
+
+    .h-arrow {
+        position: absolute;
+        height: 2px;
+        /* width: 770px; */
+        background-color: #999;
+    }
+
+    .h-arrow-head {
+        width: 0;
+        height: 0;
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+        border-left: 10px solid #999;
+        position: absolute;
+        right: -10px;
+        top: -4px;
+    }
+
+    .arrow-row1 {
+        position: absolute;
+        height: 2px;
+        width: 7px; /* ความยาวหาง */
+        background-color: #999;
+    }
+    .arrow-row2 {
+        position: absolute;
+        height: 2px;
+        width: 7px; /* ความยาวหาง */
+        background-color: #999;
+    }
+    .arrow-row3 {
+        position: absolute;
+        height: 2px;
+        width: 7px; /* ความยาวหาง */
+        background-color: #999;
+    }
+    .arrow-row4 {
+        position: absolute;
+        height: 2px;
+        width: 7px; /* ความยาวหาง */
+        background-color: #999;
+    }
+
+    .arrow-head {
+        width: 0;
+        height: 0;
+        border-top: 5px solid transparent;
+        border-bottom: 5px solid transparent;
+        border-left: 10px solid #999;
+        position: absolute;
+        right: -10px;
+        top: -4px;
+    }
+
+.navbar-custom{
+  background-color: #eceaea;
+  margin-bottom: 15px;
+ 
+}
+.breadcrumb-item a{
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.popup {
+  position: absolute;
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 999; /* ให้อยู่บนสุด */
+}
+
+.roles {
+  display: flex;
+  gap: 30px; /* ระยะห่างแต่ละตำแหน่ง */
+  align-items: center;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
+.pmsrere { background: #c3dae4; }
+.fhm { background: #e3dbe3ff; }
+.qaqcde { background: #d9e8dbff; }
+.da { background: #ecd4ccff; }
+.pmsrerep { background: #f8cf95ff; }
+

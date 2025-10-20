@@ -1,0 +1,49 @@
+
+            <div *ngIf="isLoading" class="text-center mt-3" [style.marginBottom.px]="25">
+                <div class="dot-spinner">
+                    <div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+            <div *ngIf="!isLoading">
+                <div class="container">
+                    <h2 class="mb-4 text-center">แก้ไข Questionnaire Sign Off</h2>
+                    <h5 class="mb-4 text-center"><b>{{Role}} :</b> {{PMName}}</h5>
+                    <div class="card mb-2 shadow-sm">
+                        <div class="row ms-5 me-5 mt-2">
+                            <label class="form-label"><b>แบบสอบถาม</b></label>
+                        </div>
+                        <div class="row ms-5 me-5 mb-3">
+                            <div class="table-responsive" >
+                                <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 1100px;">File Name</th>
+                                                <th class="text-center" style="width: 100px;">Sign Off</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @for (file of pathShow; track file) {
+                                                <tr>
+                                                    <td><a [href]="file.path" target="_blank" rel="noopener noreferrer">{{ file.file_name.replace('.pdf', '') }}</a></td>
+                                                    <td class="text-center">
+                                                        <input type="checkbox" class="form-check-input" [(ngModel)]="file.is_sign">
+                                                        <input style="display: none;" type="text" [(ngModel)]="file.number">
+                                                    </td>
+                                                </tr>
+                                            }   
+                                        </tbody>
+                                    </table>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label"><b>รายละเอียดที่เปลี่ยนแปลง</b></label>
+                                <input type="text" class="form-control" placeholder="รายละเอียด" [(ngModel)]="questionnaire.detail_on_change">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4 mb-3">
+                        <button class="btn btn-warning me-2" (click)="sendEditQuestionnaireSignOff()">ยืนยันแก้ไข Questionnaire Sign Off</button>
+                        <button class="btn btn-light" [routerLink]="[`/dashboard/projects/${PjID}/summary/questionnaire-sign-off`]">ย้อนกลับ</button>
+                    </div>
+                </div>
+            </div>
+

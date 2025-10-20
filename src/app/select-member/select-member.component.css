@@ -1,0 +1,90 @@
+mat-select-panel {
+  max-height: 200px !important;
+}
+
+.flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  /* align-items: flex-start; */
+  align-items: center; /* จัด .flow-row ให้อยู่กลาง container แนวนอน */
+}
+.flow-row {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.wide-dropdown {
+  min-width: 300px; /* หรือ width: 100% */
+}
+.node {
+        background: #e1e2e2;
+        border: 1px solid #c3c0c0;
+        border-radius: 10px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: relative;
+        white-space: nowrap;
+        margin-left: 5px;
+        /* margin-top: 5px; */
+        margin-bottom: 10px;
+    ;
+    }
+
+  .modern-title {
+    /* font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif; */
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: 600;
+    color: #000000;
+    /* letter-spacing: 0.5px; */
+}
+
+.modern-subtitle {
+    /* font-family: "Lucida Console", "Courier New", monospace; */
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    /* font-weight: 300; */
+    color: #000000;
+    font-size: 1.2rem;
+    /* letter-spacing: 0.3px; */
+}
+
+.spinner-lg {
+  width: 20rem;
+  height: 20rem;
+  border-width: 1em; /* เพิ่มความหนาของเส้น */
+}
+
+
+.dot-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.dot-spinner div {
+  width: 50px;
+  height: 50px;
+  background-color: #007bff;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+.dot-spinner div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot-spinner div:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.dot-spinner div:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-10px);
+    opacity: 0.7;
+  }
+}
+
+

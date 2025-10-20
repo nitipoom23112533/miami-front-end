@@ -1,0 +1,44 @@
+
+ <app-header></app-header>
+<div class="container" [style.marginTop.px]="15">
+    <div class="px-3 py-2 navbar-custom rounded">
+            <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a [routerLink]="['/dashboard/projects']">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary`]">{{ PJName }}</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <a [routerLink]="[`/dashboard/projects/${PjID}/summary/questionnaire-sign-off`]">Questionnaire Sign Off</a>
+                </li>
+                 <li class="breadcrumb-item active">
+                    <a >Edit Questionnaire Sign Off</a>
+                </li>
+            </ol>
+            </nav>
+        </div>
+    <div class="card">
+        <app-project-name></app-project-name>
+        <div class="card-body" [style.marginTop.px]="15">
+            <div class="container" >
+                <div class="row" [style.marginBottom.px]="35">
+                    <div class="col-6 text-center link-wrapper" routerLinkActive="active-div" [routerLinkActiveOptions]="{ exact: true }">
+                        <a class="link-item" [routerLink]="[`/dashboard/projects/${PjID}/summary/questionnaire-sign-off/edit/edit-qso-select`]" routerLinkActive="active-link">
+                            เลือกจากไฟล์เดิม
+                        </a>
+                    </div>
+                    <div class="col-6 text-center link-wrapper" routerLinkActive="active-div" [routerLinkActiveOptions]="{ exact: true }">
+                        <a class="link-item" [routerLink]="[`/dashboard/projects/${PjID}/summary/questionnaire-sign-off/edit/edit-qso-insert`]" routerLinkActive="active-link">
+                            เพิ่มไฟล์ใหม่
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+
+
